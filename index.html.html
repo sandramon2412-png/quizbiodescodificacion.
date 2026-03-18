@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Facebook Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1242890981338351');
+fbq('track', 'PageView');
+</script>
+<noscript><img height='1' width='1' style='display:none'
+src='https://www.facebook.com/tr?id=1242890981338351&ev=PageView&noscript=1'
+/></noscript>
+<!-- End Facebook Pixel Code -->
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>¿Qué emoción bloquea tu salud?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fdf6f0 0%, #f5e8f5 50%, #e8f0f5 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Lato', sans-serif;
+    padding: 20px;
+  }
+  .card {
+    max-width: 540px; width: 100%;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(20px);
+    border-radius: 28px;
+    padding: 44px 36px;
+    box-shadow: 0 20px 80px rgba(155,111,160,0.15);
+    border: 1px solid rgba(255,255,255,0.9);
+    animation: fadeUp 0.5s ease;
+  }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .pantalla { display: none; }
+  .pantalla.activa { display: block; animation: fadeUp 0.4s ease; }
+  h1 { font-family:'Cormorant Garamond',serif; font-size:34px; font-weight:300; color:#3d2c3d; line-height:1.3; margin-bottom:14px; }
+  h2 { font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:400; color:#3d2c3d; line-height:1.4; margin-bottom:26px; }
+  h3 { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:300; color:white; line-height:1.4; margin-bottom:12px; }
+  .subtitulo { font-size:11px; letter-spacing:3px; color:#9B6FA0; text-transform:uppercase; margin-bottom:14px; }
+  .desc { font-size:15px; color:#7a6a7a; line-height:1.7; margin-bottom:28px; font-weight:300; }
+  input[type=text] {
+    width:100%; padding:14px 20px;
+    border:1.5px solid #e8d8f0; border-radius:50px;
+    font-family:'Lato',sans-serif; font-size:15px; color:#3d2c3d;
+    background:rgba(255,255,255,0.8); text-align:center; outline:none;
+    margin-bottom:20px;
+  }
+  input[type=text]:focus { border-color:#9B6FA0; }
+  .btn {
+    width:100%; padding:18px;
+    background:linear-gradient(135deg,#9B6FA0,#7B5A8A);
+    color:white; border:none; border-radius:50px;
+    font-family:'Lato',sans-serif; font-size:14px; letter-spacing:1.5px;
+    cursor:pointer; transition:all 0.25s;
+  }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(155,111,160,0.4); }
+  .btn:disabled { opacity:0.4; cursor:not-allowed; transform:none; box-shadow:none; background:#e8d8f0; color:#b8a8b8; }
+  .nota { font-size:12px; color:#b8a8b8; text-align:center; margin-top:14px; font-weight:300; }
+  .progreso-wrap { margin-bottom:30px; }
+  .progreso-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .prog-label { font-size:12px; color:#b8a8b8; font-weight:300; }
+  .prog-num { font-size:12px; color:#9B6FA0; }
+  .prog-bar { height:3px; background:#f0e8f0; border-radius:10px; overflow:hidden; }
+  .prog-fill { height:100%; background:linear-gradient(90deg,#9B6FA0,#c9a0d0); border-radius:10px; transition:width 0.4s ease; }
+  .opciones { display:flex; flex-direction:column; gap:12px; margin-bottom:28px; }
+  .opcion {
+    padding:15px 18px; border-radius:16px;
+    border:1.5px solid #ede0f0; background:rgba(255,255,255,0.6);
+    display:flex; align-items:flex-start; gap:14px; cursor:pointer;
+    transition:all 0.25s;
+  }
+  .opcion:hover { transform:translateX(4px); border-color:#c9a0d0; }
+  .opcion.seleccionada { border:2px solid #9B6FA0; background:linear-gradient(135deg,rgba(155,111,160,0.12),rgba(155,111,160,0.05)); }
+  .radio {
+    width:22px; height:22px; border-radius:50%;
+    border:2px solid #d0b8d8; flex-shrink:0; margin-top:1px;
+    transition:all 0.2s;
+  }
+  .opcion.seleccionada .radio { border:6px solid #9B6FA0; }
+  .opcion-texto { font-size:14px; color:#7a6a7a; line-height:1.55; font-weight:300; }
+  .opcion.seleccionada .opcion-texto { color:#5a3a5a; font-weight:400; }
+  .resultado-caja {
+    border-radius:20px; padding:22px; margin-bottom:22px; text-align:left;
+  }
+  .res-desc { font-size:14px; color:#5a4a5a; line-height:1.8; font-weight:300; margin-bottom:14px; }
+  .res-msg { font-size:14px; color:#7a5a7a; line-height:1.7; font-weight:400; font-style:italic; }
+  .cta-box {
+    background:linear-gradient(135deg,#3d2c3d,#5a3a5a);
+    border-radius:20px; padding:26px; margin-bottom:18px; text-align:center;
+  }
+  .cta-sub { font-size:11px; letter-spacing:2px; color:#c9a0d0; text-transform:uppercase; margin-bottom:8px; }
+  .cta-desc { font-size:13px; color:#c0b0c0; line-height:1.6; font-weight:300; margin-bottom:18px; }
+  .cta-badges { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
+  .badge { font-size:12px; color:#c9a0d0; font-weight:300; }
+  .btn-cta {
+    width:100%; padding:18px;
+    background:linear-gradient(135deg,#9B6FA0,#c9a0d0);
+    color:white; border:none; border-radius:50px;
+    font-family:'Lato',sans-serif; font-size:14px; letter-spacing:1.5px;
+    cursor:pointer; text-decoration:none; display:block; text-align:center;
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.02)} }
+  .btn-reiniciar { background:none; border:none; font-family:'Lato',sans-serif; font-size:13px; color:#b8a8b8; cursor:pointer; text-decoration:underline; font-weight:300; display:block; margin:0 auto; }
+  .emoji-grande { font-size:50px; margin-bottom:14px; }
+  .centro { text-align:center; }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- INICIO -->
+  <div class="pantalla activa centro" id="p-inicio">
+    <div class="emoji-grande">🌸</div>
+    <p class="subtitulo">Biodescodificación Femenina</p>
+    <h1>¿Qué emoción está <em>bloqueando tu salud?</em></h1>
+    <p class="desc">Responde 5 preguntas y descubre el origen emocional de tus síntomas — personalizado para ti.</p>
+    <input type="text" id="nombre-input" placeholder="¿Cómo te llamo, cariño?" />
+    <button class="btn" onclick="iniciarQuiz()">DESCUBRIR MI EMOCIÓN →</button>
+    <p class="nota">Solo 5 preguntas · Menos de 2 minutos</p>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="pantalla" id="p-quiz">
+    <div class="progreso-wrap">
+      <div class="progreso-top">
+        <span class="prog-label" id="prog-nombre"></span>
+        <span class="prog-num" id="prog-num">1 de 5</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:20%"></div></div>
+    </div>
+    <h2 id="pregunta-texto"></h2>
+    <div class="opciones" id="opciones-wrap"></div>
+    <button class="btn" id="btn-siguiente" disabled onclick="siguiente()">SIGUIENTE →</button>
+  </div>
+
+  <!-- RESULTADO -->
+  <div class="pantalla centro" id="p-resultado">
+    <div class="emoji-grande" id="res-emoji"></div>
+    <p class="subtitulo" id="res-subtitulo"></p>
+    <h2 id="res-titulo" style="text-align:center"></h2>
+    <div class="resultado-caja" id="res-caja">
+      <p class="res-desc" id="res-desc"></p>
+      <p class="res-msg" id="res-msg"></p>
+    </div>
+    <div class="cta-box">
+      <p class="cta-sub">Creado para ti</p>
+      <h3>Biodescodificación Femenina<br/><em>+ App Código Cuerpo</em></h3>
+      <p class="cta-desc">El único sistema que combina libro + app interactiva para que entiendas y sanes lo que tu cuerpo te está diciendo.</p>
+      <div class="cta-badges">
+        <span class="badge">✅ Pago único</span>
+        <span class="badge">✅ Sin suscripción</span>
+        <span class="badge">✅ Acceso de por vida</span>
+      </div>
+      <a class="btn-cta" href="https://tubiodescodificacion.vercel.app/" target="_blank">QUIERO SANAR MI CUERPO — $6.97 🚀</a>
+    </div>
+    <button class="btn-reiniciar" onclick="reiniciar()">Volver a empezar</button>
+  </div>
+
+</div>
+
+<script>
+const preguntas = [
+  {
+    texto: "¿Qué zona de tu cuerpo te ha estado hablando más fuerte últimamente?",
+    esPrincipal: true,
+    opciones: [
+      { texto: "🧠 Cabeza o cuello — migrañas, tensión, contracturas, mareos", valor: "A" },
+      { texto: "💜 Pecho o garganta — presión, nudo, palpitaciones, tos sin causa", valor: "B" },
+      { texto: "🔥 Vientre o digestión — gastritis, colon irritable, hinchazón, náuseas", valor: "C" },
+      { texto: "🌿 Espalda baja, caderas o rodillas — dolor crónico, pesadez, rigidez", valor: "D" },
+      { texto: "✨ Piel o sistema hormonal — manchas, irregularidades en el ciclo, tiroides", valor: "E" },
+    ]
+  },
+  {
+    texto: "¿Con qué frecuencia aparece ese síntoma?",
+    opciones: [
+      { texto: "A diario — ya es parte de mi rutina", valor: "A" },
+      { texto: "Cuando estoy bajo presión o estrés", valor: "B" },
+      { texto: "En ciertos momentos del ciclo o del mes", valor: "C" },
+      { texto: "Cuando hay conflictos con personas cercanas", valor: "D" },
+      { texto: "Sin razón aparente — aparece y desaparece solo", valor: "A" },
+    ]
+  },
+  {
+    texto: "Cuando sientes ese síntoma, ¿qué emoción suele estar más presente?",
+    opciones: [
+      { texto: "Ansiedad o miedo — la mente no para, siempre en alerta", valor: "A" },
+      { texto: "Tristeza o soledad — algo que no puedo expresar con palabras", valor: "B" },
+      { texto: "Enojo o resentimiento — cosas que me trago sin decir", valor: "C" },
+      { texto: "Agotamiento — doy todo y no me queda nada para mí", valor: "D" },
+      { texto: "Culpa o vergüenza — siento que no hago suficiente", valor: "E" },
+    ]
+  },
+  {
+    texto: "¿Cómo describirías tu relación con tu cuerpo hoy?",
+    opciones: [
+      { texto: "Lo ignoro hasta que me obliga a parar con dolor", valor: "A" },
+      { texto: "Lo cuido físicamente pero no lo escucho emocionalmente", valor: "B" },
+      { texto: "Siento que me traiciona — siempre hay algo nuevo que aparece", valor: "C" },
+      { texto: "Estamos en conflicto — no acepto lo que siento ni lo que veo", valor: "D" },
+      { texto: "No sé qué necesita — estoy desconectada de él", valor: "E" },
+    ]
+  },
+  {
+    texto: "¿Qué has buscado sin encontrar todavía?",
+    opciones: [
+      { texto: "Una explicación real — los médicos no encuentran nada", valor: "A" },
+      { texto: "Alivio duradero — mejoro y vuelvo a empeorar siempre", valor: "B" },
+      { texto: "Sentirme escuchada — por alguien que entienda de verdad", valor: "C" },
+      { texto: "Reconectarme conmigo misma — perdí el hilo de quién soy", valor: "D" },
+      { texto: "Paz interior — sin que el cuerpo sea una fuente de angustia", valor: "E" },
+    ]
+  }
+];
+
+const resultadosExtra = {
+  E: {
+    emoji: "✨",
+    color: "#8A7BAF",
+    titulo: "Tu cuerpo refleja lo que sientes pero nunca dices",
+    desc: "Eres una mujer profundamente sensible que ha aprendido a funcionar a pesar del dolor. Tu piel, tus hormonas y tu sistema inmune son los primeros en registrar lo que emocionalmente no has podido procesar. No estás exagerando. Tu cuerpo simplemente habla el idioma que tú aún no aprendiste a leer.",
+    msg: "La biodescodificación te da ese idioma — para que puedas entender cada señal y empezar a sanar desde la raíz."
+  }
+};
+
+const resultados = {
+  A: {
+    emoji: "🧠",
+    color: "#9B6FA0",
+    titulo: "Tu cuerpo carga lo que tu mente no puede soltar",
+    desc: "Eres una mujer que piensa mucho, siente profundo y casi nunca se permite descansar de verdad. Tu sistema nervioso lleva demasiado tiempo en modo alerta — y tu cuerpo lo está expresando a su manera. No estás enferma. Estás exhausta de cargar sola.",
+    msg: "La biodescodificación puede mostrarte qué emoción específica está detrás de cada síntoma, y darte herramientas concretas para empezar a soltar."
+  },
+  B: {
+    emoji: "🌊",
+    color: "#7B9FA0",
+    titulo: "Tienes palabras que nunca dijiste guardadas en el cuerpo",
+    desc: "Eres de las que cuidan a todos y se guardan todo para no molestar. Tu pecho y tu garganta son el archivo de todo lo que sentiste pero no expresaste. Tu cuerpo no está fallando — está pidiendo que finalmente te escuches a ti.",
+    msg: "La biodescodificación te ayuda a descifrar qué necesitas expresar, liberar y soltar para que tu cuerpo pueda recuperar su equilibrio."
+  },
+  C: {
+    emoji: "🔥",
+    color: "#A07B6F",
+    titulo: "Hay un enojo silencioso que tu cuerpo está digiriendo por vos",
+    desc: "Eres una mujer que ha aprendido a tragarse lo que duele para seguir adelante. Pero el cuerpo no olvida. Lo que no se dice se somatiza. Tu vientre, tu digestión — son el espejo de todo lo que no has podido procesar aún.",
+    msg: "Con biodescodificación vas a entender el origen emocional de tus síntomas y recuperar la paz que mereces — desde adentro hacia afuera."
+  },
+  D: {
+    emoji: "🌿",
+    color: "#7B9F7A",
+    titulo: "Tu cuerpo te pide que finalmente te pongas en primer lugar",
+    desc: "Das tanto que ya no sabes cómo recibir. Tu cuerpo — especialmente en la zona lumbar, caderas y pelvis — carga el peso de sostener a todos menos a ti. No es un problema físico. Es un patrón emocional que lleva años instalado y que tiene solución.",
+    msg: "La biodescodificación te da las herramientas para reconectar con tus propias necesidades y dejar de cargar lo que no te pertenece."
+  }
+};
+
+let preguntaActual = 0;
+let respuestas = [];
+let seleccion = null;
+let nombre = "";
+
+function iniciarQuiz() {
+
+  // Facebook Pixel - ViewContent when quiz starts  
+  if (typeof fbq !== 'undefined') {
+    fbq('track', 'ViewContent');
+  }
+  nombre = document.getElementById("nombre-input").value || "amor";
+  preguntaActual = 0;
+  respuestas = [];
+  seleccion = null;
+  mostrarPantalla("p-quiz");
+  renderPregunta();
+}
+
+function mostrarPantalla(id) {
+  document.querySelectorAll(".pantalla").forEach(p => p.classList.remove("activa"));
+  document.getElementById(id).classList.add("activa");
+}
+
+function renderPregunta() {
+  const p = preguntas[preguntaActual];
+  document.getElementById("prog-nombre").textContent = `Para ti, ${nombre}`;
+  document.getElementById("prog-num").textContent = `${preguntaActual + 1} de ${preguntas.length}`;
+  document.getElementById("prog-fill").style.width = `${((preguntaActual + 1) / preguntas.length) * 100}%`;
+  document.getElementById("pregunta-texto").textContent = p.texto;
+  const wrap = document.getElementById("opciones-wrap");
+  wrap.innerHTML = "";
+  p.opciones.forEach(op => {
+    const div = document.createElement("div");
+    div.className = "opcion";
+    div.innerHTML = `<div class="radio"></div><span class="opcion-texto">${op.texto}</span>`;
+    div.onclick = () => elegir(op.valor, div);
+    wrap.appendChild(div);
+  });
+  seleccion = null;
+  document.getElementById("btn-siguiente").disabled = true;
+  const esUltima = preguntaActual === preguntas.length - 1;
+  document.getElementById("btn-siguiente").textContent = esUltima ? "VER MI RESULTADO ✨" : "SIGUIENTE →";
+}
+
+function elegir(valor, el) {
+  document.querySelectorAll(".opcion").forEach(o => o.classList.remove("seleccionada"));
+  el.classList.add("seleccionada");
+  seleccion = valor;
+  document.getElementById("btn-siguiente").disabled = false;
+}
+
+function siguiente() {
+  if (!seleccion) return;
+  respuestas.push(seleccion);
+  if (preguntaActual < preguntas.length - 1) {
+    preguntaActual++;
+    renderPregunta();
+  } else {
+    mostrarResultado();
+  }
+}
+
+function mostrarResultado() {
+
+  // Facebook Pixel - Lead event when result is shown
+  if (typeof fbq !== 'undefined') {
+    fbq('track', 'Lead');
+  }
+  const conteo = { A:0, B:0, C:0, D:0, E:0 };
+  respuestas.forEach((r, i) => {
+    const peso = i === 0 ? 3 : 1;
+    conteo[r] = (conteo[r] || 0) + peso;
+  });
+  const ganador = Object.entries(conteo).sort((a,b) => b[1]-a[1])[0][0];
+  const res = ganador === 'E' ? resultadosExtra.E : resultados[ganador];
+  document.getElementById("res-emoji").textContent = res.emoji;
+  document.getElementById("res-subtitulo").textContent = `Tu lectura, ${nombre}`;
+  document.getElementById("res-subtitulo").style.color = res.color;
+  document.getElementById("res-titulo").textContent = res.titulo;
+  document.getElementById("res-caja").style.background = `linear-gradient(135deg, ${res.color}18, ${res.color}08)`;
+  document.getElementById("res-caja").style.border = `1px solid ${res.color}30`;
+  document.getElementById("res-desc").textContent = res.desc;
+  document.getElementById("res-msg").textContent = "💜 " + res.msg;
+  mostrarPantalla("p-resultado");
+}
+
+function reiniciar() {
+  preguntaActual = 0; respuestas = []; seleccion = null; nombre = "";
+  document.getElementById("nombre-input").value = "";
+  mostrarPantalla("p-inicio");
+}
+</script>
+</body>
+</html>
